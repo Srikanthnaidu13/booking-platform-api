@@ -1,95 +1,83 @@
 # Booking Platform API
 
-A RESTful Booking Platform API built with **NestJS**, **PostgreSQL**, **Prisma ORM**, **JWT Authentication**, **Role-Based Authorization**, and **Docker**.
+A RESTful Booking Platform API built using **NestJS**, **TypeScript**, **PostgreSQL**, **Prisma ORM**, **JWT Authentication**, and **Docker**.
 
-This project allows users to register, authenticate, manage services, and create bookings. It also includes Swagger API documentation for easy testing.
+The application allows users to register, log in, manage services, and create bookings. Role-based authorization ensures that only administrators can manage services while authenticated users can create and view bookings.
 
 ---
 
 # Features
 
 - User Registration
-- User Login (JWT Authentication)
-- Role-Based Access Control (Admin/User)
-- Create, Update, Delete Services (Admin Only)
-- View Services
-- Create Bookings
-- View Bookings
-- Update Booking Status
+- User Login with JWT Authentication
+- Role-Based Authorization (Admin/User)
+- Service Management (CRUD)
+- Booking Management
 - PostgreSQL Database
 - Prisma ORM
 - Swagger API Documentation
-- Dockerized Application
+- Docker Support
+- Input Validation
+- Environment Configuration
 
 ---
 
 # Tech Stack
 
-Backend
 - NestJS
 - TypeScript
-- Prisma ORM
-
-Database
 - PostgreSQL
-
-Authentication
-- JWT
+- Prisma ORM
+- JWT Authentication
 - Passport.js
-
-Documentation
-- Swagger
-
-Containerization
 - Docker
-- Docker Compose
+- Swagger (OpenAPI)
 
 ---
 
 # Project Structure
 
 ```
-booking-platform-api/
+booking-platform-api
 │
-├── prisma/
-│   ├── migrations/
+├── prisma
+│   ├── migrations
 │   └── schema.prisma
 │
-├── src/
-│   ├── auth/
-│   ├── bookings/
-│   ├── services/
-│   ├── prisma/
-│   ├── common/
+├── src
+│   ├── auth
+│   ├── bookings
+│   ├── services
+│   ├── prisma
+│   ├── common
 │   └── main.ts
 │
-├── docker-compose.yml
 ├── Dockerfile
+├── docker-compose.yml
 ├── package.json
-├── README.md
-└── .env.example
+├── .env.example
+└── README.md
 ```
 
 ---
 
 # Prerequisites
 
-Install the following before running the project.
+Before running the project, install:
 
+- Node.js (v20 or later)
 - Docker Desktop
 - Git
-
-No need to install PostgreSQL or Node.js separately when using Docker.
 
 ---
 
 # Clone the Repository
 
 ```bash
-git clone <your-github-repository-url>
+git clone https://github.com/Srikanthnaidu13/booking-platform-api.git
 ```
 
-Go into the project.
+Move into the project folder:
 
 ```bash
 cd booking-platform-api
@@ -99,13 +87,9 @@ cd booking-platform-api
 
 # Environment Variables
 
-Create a file named
+Create a `.env` file in the project root.
 
-```
-.env
-```
-
-Copy the contents from
+Copy the contents from:
 
 ```
 .env.example
@@ -114,41 +98,66 @@ Copy the contents from
 Example:
 
 ```env
-DATABASE_URL="postgresql://postgres:postgres@postgres:5432/booking_platform"
-JWT_SECRET=your_secret_key
+DATABASE_URL="postgresql://postgres:postgres@db:5432/booking_platform?schema=public"
+
+JWT_SECRET=your_jwt_secret
+
 PORT=3000
 ```
 
 ---
 
-# Run the Application
+# Running with Docker
 
-Build and start everything using Docker.
+Build and start the application:
 
 ```bash
 docker compose up --build
 ```
 
-The first build may take several minutes because Docker downloads all required images.
+The first build may take a few minutes.
 
-Once completed you should see:
+Once completed:
+
+- API
 
 ```
-Server running at http://localhost:3000
-Swagger Docs: http://localhost:3000/api
+http://localhost:3000
 ```
 
----
-
-# API Documentation
-
-Open Swagger in your browser.
+- Swagger Documentation
 
 ```
 http://localhost:3000/api
 ```
 
-Swagger allows you to test every API endpoint directly from your browser.
+---
+
+# Running Without Docker
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Generate Prisma Client:
+
+```bash
+npx prisma generate
+```
+
+Run database migrations:
+
+```bash
+npx prisma migrate deploy
+```
+
+Start the application:
+
+```bash
+npm run start:dev
+```
 
 ---
 
@@ -156,13 +165,11 @@ Swagger allows you to test every API endpoint directly from your browser.
 
 ## Register
 
-POST
-
 ```
-/auth/register
+POST /auth/register
 ```
 
-Example
+Example Request
 
 ```json
 {
@@ -176,13 +183,11 @@ Example
 
 ## Login
 
-POST
-
 ```
-/auth/login
+POST /auth/login
 ```
 
-Example
+Example Request
 
 ```json
 {
@@ -191,173 +196,130 @@ Example
 }
 ```
 
-The response returns a JWT access token.
-
-Copy this token.
+The response returns a JWT Access Token.
 
 ---
 
-# Authorizing Requests
+# Swagger Authorization
 
-Click the **Authorize** button in Swagger.
-
-Paste the token like this:
-
-```
-Bearer your_access_token
-```
-
-Now all protected APIs can be accessed.
-
----
-
-# User Roles
-
-Two roles are supported.
-
-## USER
-
-Can
-
-- Register
-- Login
-- View Services
-- Create Bookings
-
-## ADMIN
-
-Can
-
-- Create Services
-- Update Services
-- Delete Services
-- View All Bookings
-- Update Booking Status
-
----
-
-# Available APIs
-
-## Authentication
-
-- POST /auth/register
-- POST /auth/login
-
-## Services
-
-- POST /services
-- GET /services
-- GET /services/{id}
-- PATCH /services/{id}
-- DELETE /services/{id}
-
-## Bookings
-
-- POST /bookings
-- GET /bookings
-- GET /bookings/{id}
-- PATCH /bookings/{id}/status
-- PATCH /bookings/{id}/cancel
-
----
-
-# Docker Commands
-
-Start containers
-
-```bash
-docker compose up --build
-```
-
-Stop containers
-
-```bash
-docker compose down
-```
-
-View running containers
-
-```bash
-docker ps
-```
-
-View logs
-
-```bash
-docker compose logs
-```
-
----
-
-# Database
-
-This project uses PostgreSQL running inside Docker.
-
-Prisma automatically applies migrations when the application starts.
-
----
-
-# Default Ports
-
-Application
-
-```
-3000
-```
-
-PostgreSQL
-
-```
-5432
-```
-
-Swagger
+1. Open
 
 ```
 http://localhost:3000/api
 ```
 
----
+2. Login using `/auth/login`
 
-# Testing the Application
+3. Copy the Access Token.
 
-1. Register a user.
+4. Click the **Authorize** button (lock icon).
 
-2. Login.
-
-3. Copy the JWT token.
-
-4. Click Authorize in Swagger.
-
-5. Paste
+5. Enter
 
 ```
-Bearer <token>
+Bearer YOUR_ACCESS_TOKEN
 ```
 
-6. Create a Service.
+6. Click **Authorize**.
 
-7. Create a Booking.
-
-8. Retrieve Bookings.
-
-9. Update Booking Status.
+Now you can access protected endpoints.
 
 ---
 
-# Build Status
+# API Endpoints
 
-The project has been tested successfully with
+## Authentication
 
-- Docker Compose
-- PostgreSQL
-- Prisma Migrations
-- JWT Authentication
-- Swagger
-- Role-Based Authorization
+| Method | Endpoint |
+|---------|----------|
+| POST | /auth/register |
+| POST | /auth/login |
+
+---
+
+## Services
+
+| Method | Endpoint | Access |
+|---------|----------|--------|
+| GET | /services | Public |
+| GET | /services/{id} | Public |
+| POST | /services | Admin |
+| PATCH | /services/{id} | Admin |
+| DELETE | /services/{id} | Admin |
+
+---
+
+## Bookings
+
+| Method | Endpoint | Access |
+|---------|----------|--------|
+| POST | /bookings | Authenticated User |
+| GET | /bookings | Admin |
+| GET | /bookings/{id} | Admin |
+| PATCH | /bookings/{id}/status | Admin |
+
+---
+
+# Running Tests
+
+Unit Tests
+
+```bash
+npm run test
+```
+
+End-to-End Tests
+
+```bash
+npm run test:e2e
+```
+
+Test Coverage
+
+```bash
+npm run test:cov
+```
+
+---
+
+# Build Project
+
+```bash
+npm run build
+```
+
+---
+
+# Docker Commands
+
+Start Containers
+
+```bash
+docker compose up --build
+```
+
+Stop Containers
+
+```bash
+docker compose down
+```
+
+View Running Containers
+
+```bash
+docker ps
+```
 
 ---
 
 # Author
 
-Srikanth S
+**Srikanth S**
+
+GitHub:
+
+https://github.com/Srikanthnaidu13
+
+Repository:
+
+https://github.com/Srikanthnaidu13/booking-platform-api
