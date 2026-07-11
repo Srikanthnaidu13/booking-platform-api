@@ -1,98 +1,363 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Booking Platform API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A RESTful Booking Platform API built with **NestJS**, **PostgreSQL**, **Prisma ORM**, **JWT Authentication**, **Role-Based Authorization**, and **Docker**.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+This project allows users to register, authenticate, manage services, and create bookings. It also includes Swagger API documentation for easy testing.
 
-## Description
+---
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+# Features
 
-## Project setup
+- User Registration
+- User Login (JWT Authentication)
+- Role-Based Access Control (Admin/User)
+- Create, Update, Delete Services (Admin Only)
+- View Services
+- Create Bookings
+- View Bookings
+- Update Booking Status
+- PostgreSQL Database
+- Prisma ORM
+- Swagger API Documentation
+- Dockerized Application
 
-```bash
-$ npm install
+---
+
+# Tech Stack
+
+Backend
+- NestJS
+- TypeScript
+- Prisma ORM
+
+Database
+- PostgreSQL
+
+Authentication
+- JWT
+- Passport.js
+
+Documentation
+- Swagger
+
+Containerization
+- Docker
+- Docker Compose
+
+---
+
+# Project Structure
+
+```
+booking-platform-api/
+│
+├── prisma/
+│   ├── migrations/
+│   └── schema.prisma
+│
+├── src/
+│   ├── auth/
+│   ├── bookings/
+│   ├── services/
+│   ├── prisma/
+│   ├── common/
+│   └── main.ts
+│
+├── docker-compose.yml
+├── Dockerfile
+├── package.json
+├── README.md
+└── .env.example
 ```
 
-## Compile and run the project
+---
+
+# Prerequisites
+
+Install the following before running the project.
+
+- Docker Desktop
+- Git
+
+No need to install PostgreSQL or Node.js separately when using Docker.
+
+---
+
+# Clone the Repository
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+git clone <your-github-repository-url>
 ```
 
-## Run tests
+Go into the project.
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+cd booking-platform-api
 ```
 
-## Deployment
+---
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+# Environment Variables
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Create a file named
+
+```
+.env
+```
+
+Copy the contents from
+
+```
+.env.example
+```
+
+Example:
+
+```env
+DATABASE_URL="postgresql://postgres:postgres@postgres:5432/booking_platform"
+JWT_SECRET=your_secret_key
+PORT=3000
+```
+
+---
+
+# Run the Application
+
+Build and start everything using Docker.
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+docker compose up --build
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+The first build may take several minutes because Docker downloads all required images.
 
-## Resources
+Once completed you should see:
 
-Check out a few resources that may come in handy when working with NestJS:
+```
+Server running at http://localhost:3000
+Swagger Docs: http://localhost:3000/api
+```
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+---
 
-## Support
+# API Documentation
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+Open Swagger in your browser.
 
-## Stay in touch
+```
+http://localhost:3000/api
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+Swagger allows you to test every API endpoint directly from your browser.
 
-## License
+---
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+# Authentication
+
+## Register
+
+POST
+
+```
+/auth/register
+```
+
+Example
+
+```json
+{
+  "name": "Srikanth",
+  "email": "srikanth@example.com",
+  "password": "Password@123"
+}
+```
+
+---
+
+## Login
+
+POST
+
+```
+/auth/login
+```
+
+Example
+
+```json
+{
+  "email": "srikanth@example.com",
+  "password": "Password@123"
+}
+```
+
+The response returns a JWT access token.
+
+Copy this token.
+
+---
+
+# Authorizing Requests
+
+Click the **Authorize** button in Swagger.
+
+Paste the token like this:
+
+```
+Bearer your_access_token
+```
+
+Now all protected APIs can be accessed.
+
+---
+
+# User Roles
+
+Two roles are supported.
+
+## USER
+
+Can
+
+- Register
+- Login
+- View Services
+- Create Bookings
+
+## ADMIN
+
+Can
+
+- Create Services
+- Update Services
+- Delete Services
+- View All Bookings
+- Update Booking Status
+
+---
+
+# Available APIs
+
+## Authentication
+
+- POST /auth/register
+- POST /auth/login
+
+## Services
+
+- POST /services
+- GET /services
+- GET /services/{id}
+- PATCH /services/{id}
+- DELETE /services/{id}
+
+## Bookings
+
+- POST /bookings
+- GET /bookings
+- GET /bookings/{id}
+- PATCH /bookings/{id}/status
+- PATCH /bookings/{id}/cancel
+
+---
+
+# Docker Commands
+
+Start containers
+
+```bash
+docker compose up --build
+```
+
+Stop containers
+
+```bash
+docker compose down
+```
+
+View running containers
+
+```bash
+docker ps
+```
+
+View logs
+
+```bash
+docker compose logs
+```
+
+---
+
+# Database
+
+This project uses PostgreSQL running inside Docker.
+
+Prisma automatically applies migrations when the application starts.
+
+---
+
+# Default Ports
+
+Application
+
+```
+3000
+```
+
+PostgreSQL
+
+```
+5432
+```
+
+Swagger
+
+```
+http://localhost:3000/api
+```
+
+---
+
+# Testing the Application
+
+1. Register a user.
+
+2. Login.
+
+3. Copy the JWT token.
+
+4. Click Authorize in Swagger.
+
+5. Paste
+
+```
+Bearer <token>
+```
+
+6. Create a Service.
+
+7. Create a Booking.
+
+8. Retrieve Bookings.
+
+9. Update Booking Status.
+
+---
+
+# Build Status
+
+The project has been tested successfully with
+
+- Docker Compose
+- PostgreSQL
+- Prisma Migrations
+- JWT Authentication
+- Swagger
+- Role-Based Authorization
+
+---
+
+# Author
+
+Srikanth S
